@@ -91,7 +91,7 @@ if(isset($_POST['guardar'])){
 
     echo "
     <script>
-        alert('Aviso agregado correctamente');
+        try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Aviso agregado correctamente', t: 'ok', ts: Date.now()})); } catch (e) {}
         window.location='index.php';
     </script>
     ";

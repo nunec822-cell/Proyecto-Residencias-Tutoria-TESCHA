@@ -12,6 +12,9 @@ if (!isset($conn) || !($conn instanceof mysqli)) {
     require_once __DIR__ . '/../base_pit/conect_pit.php';
 }
 
+/* Recordatorios automáticos: como máximo una vez por hora y después de entregar la página */
+sist_recordatorios_programar($conn);
+
 $__campana_n = isset($_SESSION['id_usuario'])
     ? sist_notificaciones_no_leidas($conn, (int) $_SESSION['id_usuario'])
     : 0;

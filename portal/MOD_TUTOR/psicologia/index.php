@@ -35,7 +35,7 @@ if ($listo) {
 }
 
 as_cabecera('Atención psicológica');
-include __DIR__ . '/../../includes_pit/sidebar_docente.php';
+include __DIR__ . '/../../includes_pit/sidebar_tutor.php';
 ?>
 <div class="separador"></div>
 

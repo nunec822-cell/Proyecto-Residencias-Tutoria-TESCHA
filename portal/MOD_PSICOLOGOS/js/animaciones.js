@@ -121,19 +121,27 @@ function animarEntrada(){
 
         if(!elemento) return;
 
+        /* Antes: cada sección esperaba 200 ms + 250 ms por posición y tardaba .8 s en aparecer.
+           Ahora todo es visible casi de inmediato. */
+        if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
         elemento.style.opacity="0";
 
-        elemento.style.transform="translateY(40px)";
+        elemento.style.transform="translateY(12px)";
 
-        setTimeout(function(){
+        requestAnimationFrame(function(){
 
-            elemento.style.transition="all .8s ease";
+            setTimeout(function(){
 
-            elemento.style.opacity="1";
+                elemento.style.transition="opacity .3s ease, transform .3s ease";
 
-            elemento.style.transform="translateY(0px)";
+                elemento.style.opacity="1";
 
-        },200+(index*250));
+                elemento.style.transform="translateY(0px)";
+
+            },index*60);
+
+        });
 
     });
 

@@ -405,9 +405,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <!-- defer: la librería de gráficas se descarga sin detener el dibujado de la página -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
         if (typeof Chart === 'undefined') return;
 
         const graficas = <?php echo json_encode(
@@ -419,6 +420,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
         Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
         Chart.defaults.color = '#555';
+        Chart.defaults.animation.duration = 450;
 
         Object.entries(graficas).forEach(([id, g]) => {
             const lienzo = document.getElementById(id);
@@ -456,7 +458,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
                 }
             });
         });
-    })();
+    });
     </script>
 
     <div class="cp-recientes">
@@ -1379,8 +1381,6 @@ placeholder="https://">
 <img
 
 id="preview"
-
-src=""
 
 alt="Vista previa"
 

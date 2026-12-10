@@ -7,6 +7,7 @@ const tipoUsuario = document.getElementById("tipo_usuario");
 const datosComunes = document.getElementById("datos_comunes");
 
 const formDocente = document.getElementById("form_docente");
+const formTutor = document.getElementById("form_tutor");
 const formJefe = document.getElementById("form_jefe");
 const formDirectivo = document.getElementById("form_directivo");
 const formPsicologo = document.getElementById("form_psicologo");
@@ -26,12 +27,14 @@ const mensajeCoincide = document.getElementById("mensajeCoincide");
 function ocultarFormularios()
 {
     formDocente.style.display = "none";
+    formTutor.style.display = "none";
     formJefe.style.display = "none";
     formDirectivo.style.display = "none";
     formPsicologo.style.display = "none";
     formTutorado.style.display = "none";
 
     formDocente.classList.remove("fadeIn");
+    formTutor.classList.remove("fadeIn");
     formJefe.classList.remove("fadeIn");
     formDirectivo.classList.remove("fadeIn");
     formPsicologo.classList.remove("fadeIn");
@@ -61,6 +64,13 @@ tipoUsuario.addEventListener("change", function()
 
             formDocente.style.display = "block";
             formDocente.classList.add("fadeIn");
+
+        break;
+
+        case "TUTOR":
+
+            formTutor.style.display = "block";
+            formTutor.classList.add("fadeIn");
 
         break;
 
@@ -416,6 +426,27 @@ btnPreview.addEventListener("click",()=>{
     }
 
     /*=====================================
+    TUTOR (cuenta propia)
+    =====================================*/
+
+    if(tipo === "TUTOR"){
+
+        const v = (n) => document.querySelector(`[name="${n}"]`).value
+            .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+        html += `
+
+        <hr>
+
+        <div class="preview-item"><strong>No. Empleado:</strong> ${v("tut_no_empleado")}</div>
+        <div class="preview-item"><strong>Nombre:</strong> ${v("tut_nombre")} ${v("tut_apellido_p")} ${v("tut_apellido_m")}</div>
+        <div class="preview-item"><strong>Carrera:</strong> ${v("tut_carrera")}</div>
+        <div class="preview-item"><strong>Rol:</strong> TUTOR</div>
+
+        `;
+    }
+
+    /*=====================================
     JEFE DE CARRERA
     =====================================*/
 
@@ -736,6 +767,7 @@ CORREO OBLIGATORIO (dentro de los datos de cada persona)
 
 const CAMPOS_CORREO = {
     DOCENTE:      "correo_docente",
+    TUTOR:        "correo_tutor",
     JEFE_CARRERA: "correo_jefe",
     DIRECTIVO:    "correo_directivo",
     PSICOLOGO:    "correo_institucional",

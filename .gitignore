@@ -10,6 +10,9 @@ portal/archivos/
 # Archivos subidos por los usuarios (datos reales, no código)
 portal/uploads/*
 !portal/uploads/.htaccess
+!portal/uploads/pit/
+portal/uploads/pit/*
+!portal/uploads/pit/.htaccess
 portal/MOD_*/actividades/uploads/*
 !portal/MOD_*/actividades/uploads/.htaccess
 portal/MOD_*/uploads/*

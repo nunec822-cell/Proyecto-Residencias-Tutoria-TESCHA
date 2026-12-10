@@ -116,12 +116,76 @@ function sist_notificar(
 }
 
 /**
- * Envía los correos en cola (después del commit).
- * @return array ['enviados' => n, 'fallidos' => n, 'pendientes' => n]
+ * Termina la respuesta al navegador (la página ya se ve / la redirección ya ocurre)
+ * y libera la sesión, para que el trabajo que sigue no haga esperar a la persona.
  */
-function sist_correos_procesar(mysqli $conn, int $limite = 10): array
+function sist_respuesta_terminar(): void
+{
+    ignore_user_abort(true);
+    @set_time_limit(120);
+
+    /* Sin esto, la siguiente página de la misma persona espera a que se libere la sesión */
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
+
+    if (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+        return;
+    }
+
+    if (headers_sent()) {
+        flush();
+        return;
+    }
+
+    $cuerpo = '';
+    while (ob_get_level() > 0) {
+        $cuerpo = (string) ob_get_clean() . $cuerpo;
+    }
+
+    header('Connection: close');
+    header('Content-Length: ' . strlen($cuerpo));
+    echo $cuerpo;
+    flush();
+}
+
+/**
+ * Envía los correos en cola (después del commit).
+ *
+ * En una petición web, por defecto ($diferir = true) NO hace esperar a la persona:
+ * primero se entrega la respuesta y después, en el mismo proceso, se envían los correos.
+ * Con $diferir = false envía en ese momento y devuelve el resultado real
+ * (lo usa el botón "Procesar cola" del administrador).
+ *
+ * @return array ['enviados' => n, 'fallidos' => n, 'pendientes' => n]
+ *               (en modo diferido: ceros y 'diferido' => true)
+ */
+function sist_correos_procesar(mysqli $conn, int $limite = 10, bool $diferir = true): array
 {
     $r = ['enviados' => 0, 'fallidos' => 0, 'pendientes' => 0];
+
+    if ($diferir && PHP_SAPI !== 'cli' && !defined('SIST_TESTING')) {
+        static $programado = false;
+
+        if (!$programado && sist_correo_activo()) {
+            $programado = true;
+            register_shutdown_function(function () use ($conn, $limite) {
+                sist_respuesta_terminar();
+
+                try {
+                    $conn->query('SELECT 1');
+                    $c = $conn;
+                } catch (Throwable $e) {
+                    $c = sist_conectar('pit');   /* la página ya cerró su conexión */
+                }
+
+                sist_correos_procesar($c, $limite, false);
+            });
+        }
+
+        return $r + ['diferido' => true];
+    }
 
     try {
         $cfg = sist_correo_config();
@@ -165,6 +229,7 @@ function sist_correos_procesar(mysqli $conn, int $limite = 10): array
                 }
 
                 [$ok, $error] = sist_correo_enviar($f['destinatario'], $f['asunto'], $f['cuerpo_html'], $f['cuerpo_texto']);
+                $sinServidor = !$ok && sist_correo_error_conexion($error);
 
                 if ($ok) {
                     $up = sist_db_preparar(
@@ -187,7 +252,15 @@ function sist_correos_procesar(mysqli $conn, int $limite = 10): array
 
                 sist_db_ejecutar($up, 'actualizar correo');
                 $up->close();
+
+                /* El servidor de correo no responde: no tiene caso esperar el tiempo límite
+                   con cada correo. Los demás siguen en cola para el siguiente intento. */
+                if ($sinServidor) {
+                    break;
+                }
             }
+
+            sist_correo_cerrar();
         }
 
         $q = $conn->query("SELECT COUNT(*) FROM correos_pendientes WHERE estado = 'PENDIENTE' AND intentos < " . (int) $max);

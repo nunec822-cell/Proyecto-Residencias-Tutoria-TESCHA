@@ -65,7 +65,7 @@ if(isset($_POST['actualizar'])){
 
     echo "
     <script>
-        alert('Aviso actualizado correctamente');
+        try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Aviso actualizado correctamente', t: 'ok', ts: Date.now()})); } catch (e) {}
         window.location='index.php';
     </script>
     ";

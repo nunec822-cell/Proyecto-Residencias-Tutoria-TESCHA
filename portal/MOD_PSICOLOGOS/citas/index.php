@@ -1613,6 +1613,12 @@ include(
 
 
 
+<?php if ($mostrarExito || $mostrarError): /* mensaje dentro de la página (portal/js_pit/avisos.js) */ ?>
+<script>
+    sistAviso(<?= json_encode($mostrarExito ? $tituloExito . '. ' . $mensajeExito : $tituloError . ' ' . $mensajeError, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>, <?= json_encode($mostrarExito ? 'ok' : 'error') ?>);
+</script>
+<?php $mostrarExito = false; $mostrarError = false; /* los modales ya no se abren */ endif; ?>
+
 <!--=========================================================
     MODAL DE ÉXITO
 =========================================================-->

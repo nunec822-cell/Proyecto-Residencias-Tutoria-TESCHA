@@ -283,146 +283,17 @@ $es_coordinador = in_array("COORDINADOR", $roles_usuario);
                 PANEL TUTOR
             =====================================-->
 
-            <?php if ($es_tutor): ?>
+            <?php if ($es_tutor): /* cuenta antigua docente + tutor: el panel de tutor ahora es aparte */ ?>
 
                 <li class="titulo-menu">
-
-                    <span>
-
-                        <i class="fas fa-user-check"></i>
-
-                        PANEL TUTOR
-
-                    </span>
-
+                    <span><i class="fas fa-user-check"></i> OTRO PANEL</span>
                 </li>
 
-
                 <li>
-
-                    <a
-                        href="<?= $base_url ?>/MOD_TUTOR/asesorias/index.php"
-                        class="<?= (strpos($pagina_actual, '/MOD_TUTOR/asesorias/') !== false) ? 'activo' : ''; ?>"
-                    >
-
-                        <i class="fas fa-book-open-reader"></i>
-
-                        <span>Canalizar a asesoría</span>
-
+                    <a href="<?= $base_url ?>/MOD_TUTOR/inicio.php">
+                        <i class="fas fa-arrow-right-arrow-left"></i>
+                        <span>Ir al panel de tutor</span>
                     </a>
-
-                </li>
-
-
-<?php if (tiene_permiso('psicologia.canalizar')): ?>
-<li>
-
-    <a
-        href="<?= $base_url ?>/MOD_TUTOR/psicologia/index.php"
-        class="<?= (strpos($pagina_actual, '/MOD_TUTOR/psicologia/') !== false) ? 'activo' : ''; ?>"
-    >
-
-        <i class="fas fa-brain"></i>
-
-        <span>Canalizar a psicología</span>
-
-    </a>
-
-</li>
-<?php endif; ?>
-                <!-- CANALIZACIONES -->
-
-                <li>
-
-                    <a
-                        href="<?= $base_url ?>/MOD_TUTOR/canalizaciones/index.php"
-
-                        class="<?= (
-                            strpos(
-                                $pagina_actual,
-                                '/MOD_TUTOR/canalizaciones/'
-                            ) !== false
-                        ) ? 'activo' : ''; ?>"
-                    >
-
-                        <i class="fas fa-handshake"></i>
-
-                        <span>Canalizaciones</span>
-
-                    </a>
-
-                </li>
-
-
-                <!-- HISTORIAL CANALIZACIONES -->
-
-                <li>
-
-                    <a
-                        href="<?= $base_url ?>/MOD_TUTOR/historial_canalizaciones/index.php"
-
-                        class="<?= (
-                            strpos(
-                                $pagina_actual,
-                                '/MOD_TUTOR/historial_canalizaciones/'
-                            ) !== false
-                        ) ? 'activo' : ''; ?>"
-                    >
-
-                        <i class="fas fa-clock-rotate-left"></i>
-
-                        <span>Historial Canalizaciones</span>
-
-                    </a>
-
-                </li>
-
-
-                <!-- ACTIVIDADES -->
-
-                <li>
-
-                    <a
-                        href="<?= $base_url ?>/MOD_TUTOR/actividades/index.php"
-
-                        class="<?= (
-                            strpos(
-                                $pagina_actual,
-                                '/MOD_TUTOR/actividades/'
-                            ) !== false
-                        ) ? 'activo' : ''; ?>"
-                    >
-
-                        <i class="fas fa-calendar-check"></i>
-
-                        <span>Actividades</span>
-
-                    </a>
-
-                </li>
-
-
-                <!-- EVIDENCIAS -->
-
-                <li>
-
-                    <a
-                        href="<?= $base_url ?>/MOD_TUTOR/evidencias/index.php"
-
-                        class="<?= (
-                            strpos(
-                                $pagina_actual,
-                                '/MOD_TUTOR/evidencias/'
-                            ) !== false
-                        ) ? 'activo' : ''; ?>"
-                    >
-
-                        <i class="fas fa-folder-open"></i>
-
-                        <span>Evidencias</span>
-
-                    </a>
-
                 </li>
 
             <?php endif; ?>

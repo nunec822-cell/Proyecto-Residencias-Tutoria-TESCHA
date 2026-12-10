@@ -55,14 +55,14 @@ $stmt->bind_param("i", $id);
 if ($stmt->execute()) {
 
     echo "<script>
-        alert('Aviso eliminado correctamente');
+        try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Aviso eliminado correctamente', t: 'ok', ts: Date.now()})); } catch (e) {}
         window.location.href='inicioadmin.php';
     </script>";
 
 } else {
 
     echo "<script>
-        alert('Error al eliminar aviso');
+        try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Error al eliminar aviso', t: 'error', ts: Date.now()})); } catch (e) {}
         window.location.href='inicioadmin.php';
     </script>";
 }

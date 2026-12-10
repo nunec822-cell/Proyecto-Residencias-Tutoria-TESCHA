@@ -90,6 +90,8 @@ mysqli_query(
 
     ORDER BY
 
+        (estado = 'ACTIVA') DESC,
+
         fecha_publicacion DESC
 
     "
@@ -121,7 +123,8 @@ while(
 
 ?>
 
-<div class="card-actividad">
+<?php $activa = $fila['estado'] === 'ACTIVA'; ?>
+<div class="card-actividad<?= $activa ? '' : ' card-desactivada' ?>">
 
     <!--=====================================
         CABECERA
@@ -170,16 +173,34 @@ while(
 
         </div>
 
+        <?php if ($activa): ?>
         <button
-            class="btn-eliminar"
-            data-id="<?= $fila['id_actividad']; ?>"
+            type="button"
+            class="btn-estado btn-desactivar"
+            data-id="<?= (int) $fila['id_actividad']; ?>"
+            data-accion="desactivar"
+            title="Los tutorados dejan de verla. No se borra nada."
         >
 
-            <i class="fa-solid fa-trash"></i>
+            <i class="fa-solid fa-eye-slash"></i>
 
-            Eliminar
+            Desactivar
 
         </button>
+        <?php else: ?>
+        <button
+            type="button"
+            class="btn-estado btn-activar"
+            data-id="<?= (int) $fila['id_actividad']; ?>"
+            data-accion="activar"
+        >
+
+            <i class="fa-solid fa-eye"></i>
+
+            Activar
+
+        </button>
+        <?php endif; ?>
 
     </div>
 
@@ -375,14 +396,25 @@ while(
         ESTADO
     =====================================-->
 
+    <?php if ($activa): ?>
     <div class="estado-actividad">
 
         <i class="fa-solid fa-circle-check"></i>
 
-        Actividad publicada correctamente y disponible para los tutorados del grupo
-        <strong><?= $fila['grupo']; ?></strong>.
+        Actividad activa y disponible para los tutorados del grupo
+        <strong><?= e($fila['grupo']); ?></strong>.
 
     </div>
+    <?php else: ?>
+    <div class="estado-actividad estado-desactivada">
+
+        <i class="fa-solid fa-eye-slash"></i>
+
+        Actividad desactivada: los tutorados del grupo <strong><?= e($fila['grupo']); ?></strong> no la ven.
+        Se conservan sus archivos y las evidencias entregadas.
+
+    </div>
+    <?php endif; ?>
 
 </div>
 

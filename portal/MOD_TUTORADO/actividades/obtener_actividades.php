@@ -56,6 +56,8 @@ $sql = mysqli_query(
 
     WHERE grupo='$grupo'
 
+    AND estado='ACTIVA'
+
     ORDER BY fecha_publicacion DESC
     "
 );
@@ -379,7 +381,11 @@ $evidencia = mysqli_fetch_assoc($consulta);
         <form
             class="form-evidencia"
             enctype="multipart/form-data"
+            novalidate
         >
+
+            <!-- Mensajes de esta actividad (en la página, no en ventanas flotantes) -->
+            <div class="evidencia-mensaje" aria-live="polite"></div>
 
             <input
                 type="hidden"

@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     echo "<script>
-        alert('Aviso creado correctamente con roles');
+        try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Aviso creado correctamente con roles', t: 'ok', ts: Date.now()})); } catch (e) {}
         window.location.href='inicioadmin.php';
     </script>";
 }

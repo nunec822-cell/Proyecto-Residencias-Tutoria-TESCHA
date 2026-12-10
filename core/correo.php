@@ -57,7 +57,23 @@ function sist_correo_enviar(string $para, string $asunto, string $html, string $
         require_once SIST_ROOT . '/core/lib/PHPMailer/SMTP.php';
 
         $c = sist_correo_config();
+        $m = sist_correo_mailer();
+
+        if ($m !== null) {
+            /* Conexión ya abierta en este lote: solo se cambia el destinatario y el contenido */
+            $m->clearAllRecipients();
+            $m->clearAttachments();
+            $m->addAddress($para);
+            $m->Subject = $asunto;
+            $m->Body    = $html;
+            $m->AltBody = $texto;
+            $m->send();
+
+            return [true, ''];
+        }
+
         $m = new PHPMailer\PHPMailer\PHPMailer(true);
+        $m->SMTPKeepAlive = true;   /* una sola conexión para todos los correos del lote */
 
         $m->isSMTP();
         $m->Host       = $c['host'];
@@ -93,12 +109,47 @@ function sist_correo_enviar(string $para, string $asunto, string $html, string $
         $m->AltBody = $texto;
 
         $m->send();
+        sist_correo_mailer($m);
 
         return [true, ''];
     } catch (Throwable $e) {
+        sist_correo_cerrar();   /* conexión en mal estado: el siguiente correo abre una nueva */
+
         /* Mensaje corto y sin credenciales */
         return [false, mb_substr($e->getMessage(), 0, 250)];
     }
+}
+
+/** Conexión SMTP abierta del lote actual (o null). Con argumento, la guarda. */
+function sist_correo_mailer($nuevo = false)
+{
+    static $mailer = null;
+
+    if ($nuevo !== false) {
+        $mailer = $nuevo;
+    }
+
+    return $mailer;
+}
+
+/** Cierra la conexión SMTP del lote (si hay una abierta) */
+function sist_correo_cerrar(): void
+{
+    $m = sist_correo_mailer();
+
+    if ($m !== null) {
+        try {
+            $m->smtpClose();
+        } catch (Throwable $e) {
+        }
+        sist_correo_mailer(null);
+    }
+}
+
+/** ¿El error indica que el servidor SMTP no responde (y no un problema de un solo destinatario)? */
+function sist_correo_error_conexion(string $error): bool
+{
+    return (bool) preg_match('/connect|timed out|timeout|could not|network|refused|unreachable/i', $error);
 }
 
 /** Plantilla HTML sencilla y segura (todo se escapa) para los avisos */

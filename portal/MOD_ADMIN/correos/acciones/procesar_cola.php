@@ -15,7 +15,7 @@ sist_requerir_csrf();
 
 include __DIR__ . '/../../../base_pit/conect_pit.php';
 
-$r = sist_correos_procesar($conn, 25);
+$r = sist_correos_procesar($conn, 25, false);   /* aquí sí se espera: se muestra el resultado */
 
 $msg = 'Enviados: ' . $r['enviados'] . ' · con error: ' . $r['fallidos'] . ' · aún pendientes: ' . $r['pendientes'] . '.';
 header('Location: ../index.php?' . ($r['fallidos'] > 0 ? 'error=' : 'ok=') . urlencode($msg));

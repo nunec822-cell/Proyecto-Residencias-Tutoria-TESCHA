@@ -249,10 +249,17 @@ $base_url = PORTAL_URL;
 
                      <i class="fas fa-clipboard-list"></i>
 
-                    <span>Revisión de Actividades</span>
+                    <span>Revisión del PAT</span>
 
                 </a>
 
+            </li>
+            <li>
+                <a href="<?= $base_url ?>/MOD_ADMIN/pit/index.php"
+                class="<?= (strpos($pagina_actual, '/MOD_ADMIN/pit/') !== false) ? 'activo' : ''; ?>">
+                    <i class="fas fa-traffic-light"></i>
+                    <span>PIT · Seguimiento</span>
+                </a>
             </li>
             <li>
 

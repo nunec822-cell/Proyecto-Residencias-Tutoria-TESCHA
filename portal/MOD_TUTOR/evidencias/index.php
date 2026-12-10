@@ -6,7 +6,7 @@ require_once("../../sesion.php");
 requerir_rol('TUTOR');
 
 include(
-    "../../includes_pit/sidebar_docente.php"
+    "../../includes_pit/sidebar_tutor.php"
 );
 
 ?>

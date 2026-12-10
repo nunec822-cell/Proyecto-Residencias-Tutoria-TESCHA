@@ -51,7 +51,7 @@ if ($listo) {
 }
 
 as_cabecera('Canalizar a asesoría');
-include __DIR__ . '/../../includes_pit/sidebar_docente.php';
+include __DIR__ . '/../../includes_pit/sidebar_tutor.php';
 ?>
 <div class="separador"></div>
 

@@ -6,7 +6,7 @@ require_once("../../sesion.php");
 requerir_rol('TUTOR');
 
 include(
-    "../../includes_pit/sidebar_docente.php"
+    "../../includes_pit/sidebar_tutor.php"
 );
 
 ?>
@@ -16,7 +16,7 @@ include(
 
 <link
 rel="stylesheet"
-href="actividades.css"
+href="actividades.css?v=<?= (int) @filemtime(__DIR__ . '/actividades.css') ?>"
 >
 
 <link
@@ -34,14 +34,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
 
         <h1>
 
-            Actividades de Tutoría
+            PAT · Plan de Acción Tutorial
 
         </h1>
 
         <p>
 
-            Publique actividades dirigidas a sus
-            tutorados. Puede agregar un documento
+            Su plan de acción tutorial: publique las
+            actividades dirigidas a sus tutorados
+            (las actividades del PIT se reportan en
+            su propia pantalla). Puede agregar un documento
             PDF, imágenes o un enlace de apoyo
             para complementar la actividad.
 
@@ -118,9 +120,13 @@ FORMULARIO
 
     </h2>
 
+    <!-- Mensajes del formulario (en la página, no en ventanas flotantes) -->
+    <div id="mensajePat" aria-live="polite"></div>
+
     <form
         id="formActividad"
         enctype="multipart/form-data"
+        novalidate
     >
 
         <div class="grid-formulario">
@@ -339,6 +345,16 @@ FORMULARIO
 
         </h2>
 
+        <!-- Grupo cuyas actividades se muestran (va sincronizado con el del formulario) -->
+        <div class="filtro-lista">
+            <label for="grupoLista">Grupo</label>
+            <select id="grupoLista">
+                <option value="">Seleccione un grupo</option>
+            </select>
+        </div>
+
+        <div id="mensajeLista" aria-live="polite"></div>
+
         <div
             id="contenedor-actividades"
         >
@@ -357,7 +373,7 @@ FORMULARIO
 </div>
 
 <script
-src="actividades.js"
+src="actividades.js?v=<?= (int) @filemtime(__DIR__ . '/actividades.js') ?>"
 ></script>
 
 <?php

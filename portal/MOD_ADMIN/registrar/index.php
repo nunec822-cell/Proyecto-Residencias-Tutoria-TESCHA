@@ -98,6 +98,10 @@ include("../../includes_pit/sidebar_admin.php");
                             DOCENTE
                         </option>
 
+                        <option value="TUTOR">
+                            TUTOR (cuenta propia, separada de la de docente)
+                        </option>
+
                         <option value="JEFE_CARRERA">
                             JEFE DE CARRERA
                         </option>
@@ -289,19 +293,64 @@ include("../../includes_pit/sidebar_admin.php");
                             <input
                                 type="checkbox"
                                 name="roles[]"
-                                value="TUTOR"
-                            >
-                            Tutor
-                        </label>
-
-                        <label>
-                            <input
-                                type="checkbox"
-                                name="roles[]"
                                 value="COORDINADOR"
                             >
                             Coordinador
                         </label>
+                    </div>
+
+                </div>
+
+                <!-- TUTOR (cuenta separada de la de docente) -->
+                <div
+                    id="form_tutor"
+                    class="formulario_dinamico"
+                >
+
+                    <h3>Información del Tutor</h3>
+
+                    <p class="nota-tutor">
+                        La cuenta de tutor es independiente de la cuenta de docente:
+                        si la persona también da clases, regístrela además como DOCENTE
+                        con otro usuario. Puede usar el mismo número de empleado.
+                    </p>
+
+                    <div class="grupo">
+                        <label>No. Empleado *</label>
+                        <input type="text" name="tut_no_empleado" maxlength="20">
+                    </div>
+
+                    <div class="grupo">
+                        <label>Nombre *</label>
+                        <input type="text" name="tut_nombre" maxlength="100">
+                    </div>
+
+                    <div class="grupo">
+                        <label>Apellido Paterno *</label>
+                        <input type="text" name="tut_apellido_p" maxlength="100">
+                    </div>
+
+                    <div class="grupo">
+                        <label>Apellido Materno *</label>
+                        <input type="text" name="tut_apellido_m" maxlength="100">
+                    </div>
+
+                    <div class="grupo">
+                        <label>Correo electrónico * &nbsp;(medio por el que recibirá los avisos del sistema)</label>
+                        <input type="email" id="correo_tutor" name="correo_tutor" maxlength="150" autocomplete="off">
+                    </div>
+
+                    <div class="grupo">
+                        <label>Carrera *</label>
+                        <select name="tut_carrera">
+                            <option value="">Seleccione...</option>
+                            <option>Ingeniería en Sistemas Computacionales</option>
+                            <option>Ingeniería Industrial</option>
+                            <option>Ingeniería en Informática</option>
+                            <option>Ingeniería Electromecánica</option>
+                            <option>Ingeniería Electrónica</option>
+                            <option>Ingeniería en Administración</option>
+                        </select>
                     </div>
 
                 </div>
@@ -616,8 +665,10 @@ include("../../includes_pit/sidebar_admin.php");
         </li>
 
         <li>
-            Un docente puede ser Tutor,
-            Coordinador o ambos.
+            El Tutor tiene su propia cuenta,
+            separada de la de docente.
+            Un docente puede ser además
+            Coordinador.
         </li>
 
         <li>

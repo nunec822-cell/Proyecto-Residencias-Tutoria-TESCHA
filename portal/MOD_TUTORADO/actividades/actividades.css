@@ -559,3 +559,17 @@ RESPONSIVE
     }
 
 }
+/*=====================================
+    MENSAJES EN LA PÁGINA (sin ventanas flotantes)
+=====================================*/
+
+.evidencia-mensaje .sist-aviso,
+#mensajeActividades .sist-aviso{
+    margin:0 0 12px;
+}
+
+.form-evidencia input.campo-error{
+    border:2px solid #dc2626 !important;
+    border-radius:8px;
+    box-shadow:0 0 0 3px rgba(220,38,38,.15);
+}

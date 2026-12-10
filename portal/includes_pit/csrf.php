@@ -18,6 +18,9 @@ define('SIST_CSRF_JS_INCLUIDO', true);
 require_once __DIR__ . '/../../core/bootstrap.php';
 ?>
 <meta name="csrf-token" content="<?= e(sist_csrf_token()) ?>">
+<?php /* Errores y mensajes dentro de la página, no en ventanas flotantes */ ?>
+<link rel="stylesheet" href="<?= e(PORTAL_URL) ?>/js_pit/avisos.css?v=<?= (int) @filemtime(__DIR__ . '/../js_pit/avisos.css') ?>">
+<script src="<?= e(PORTAL_URL) ?>/js_pit/avisos.js?v=<?= (int) @filemtime(__DIR__ . '/../js_pit/avisos.js') ?>"></script>
 <script>
 (function () {
     if (window.__sistCsrf) return;

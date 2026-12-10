@@ -1,0 +1,21 @@
+/* Avisos en pantalla (portal/js_pit/avisos.js) */
+.sist-aviso {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 0 0 16px; padding: 12px 14px; border-radius: 10px;
+    border-left: 5px solid; font: 15px/1.45 'Segoe UI', Arial, sans-serif;
+    box-sizing: border-box; width: 100%; text-align: left;
+    animation: sistAvisoEntrada .25s ease;
+}
+.sist-aviso--error { background: #fde8e8; color: #7f1d1d; border-color: #dc2626; }
+.sist-aviso--ok    { background: #e6f6ec; color: #14532d; border-color: #16a34a; }
+.sist-aviso--aviso { background: #fff7e0; color: #7a4b00; border-color: #f59e0b; }
+.sist-aviso__icono { font-weight: 700; flex-shrink: 0; }
+.sist-aviso__texto { flex: 1; white-space: pre-line; }
+.sist-aviso__cerrar {
+    flex-shrink: 0; border: 0; background: transparent; color: inherit;
+    font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; opacity: .7;
+}
+.sist-aviso__cerrar:hover { opacity: 1; }
+.sist-aviso--saliendo { opacity: 0; transition: opacity .4s ease; }
+@keyframes sistAvisoEntrada { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sist-aviso { animation: none; } }

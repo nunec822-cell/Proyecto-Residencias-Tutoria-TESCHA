@@ -45,12 +45,14 @@ return [
         'psicologia.atender'        => ['Atender canalizaciones y registrar sesiones (psicólogo)', 'Psicología'],
         'psicologia.ver_seguimiento'=> ['Ver el historial de seguimiento psicológico (sin datos sensibles)', 'Psicología'],
         'psicologia.mi_seguimiento' => ['Ver su propio historial de seguimiento psicológico', 'Psicología'],
+        'pit.gestionar'             => ['Publicar actividades del PIT y ver el semáforo de cumplimiento', 'PIT / PAT'],
+        'pit.reportar'              => ['Reportar las actividades del PIT con evidencia', 'PIT / PAT'],
     ],
 
     /* ROL (tipos.nombre) => permisos por defecto */
     'roles' => [
         'DOCENTE'      => ['anexo14.crear', 'anexo14.consultar', 'asesorias.seguimiento', 'psicologia.avisar'],
-        'TUTOR'        => ['anexo14.crear', 'anexo14.consultar', 'canalizaciones.tomar', 'asesorias.canalizar', 'asesorias.seguimiento', 'psicologia.avisar', 'psicologia.canalizar'],
+        'TUTOR'        => ['anexo14.crear', 'anexo14.consultar', 'canalizaciones.tomar', 'asesorias.canalizar', 'asesorias.seguimiento', 'psicologia.avisar', 'psicologia.canalizar', 'pit.reportar'],
         'COORDINADOR'  => ['anexo14.crear', 'anexo14.consultar', 'coordinacion.ver', 'asesorias.seguimiento', 'psicologia.avisar'],
         'DIRECTIVO'    => ['canalizaciones.ver_todas', 'asesorias.ver_todas'],
         'JEFE_CARRERA' => ['canalizaciones.ver_carrera', 'asesorias.asignar', 'psicologia.ver_seguimiento'],

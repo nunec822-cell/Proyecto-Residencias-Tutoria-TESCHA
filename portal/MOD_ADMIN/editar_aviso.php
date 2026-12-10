@@ -63,14 +63,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($stmt->execute()) {
 
         echo "<script>
-            alert('Aviso actualizado correctamente');
+            try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Aviso actualizado correctamente', t: 'ok', ts: Date.now()})); } catch (e) {}
             window.location.href='inicioadmin.php';
         </script>";
 
     } else {
 
         echo "<script>
-            alert('Error al actualizar aviso');
+            try { sessionStorage.setItem('sistAvisoPendiente', JSON.stringify({m: 'Error al actualizar aviso', t: 'error', ts: Date.now()})); } catch (e) {}
         </script>";
     }
 }

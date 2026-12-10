@@ -105,10 +105,11 @@ function sist_csrf_validar(?string $token = null): bool
         && hash_equals($_SESSION['csrf_token'], $token);
 }
 
+/* 403 y no 419: Apache no conoce el código 419 y lo convertía en "500 error del servidor" */
 function sist_requerir_csrf(): void
 {
     if (!sist_csrf_validar()) {
-        sist_denegar(419, 'La sesión del formulario expiró. Recarga la página e inténtalo de nuevo.');
+        sist_denegar(403, 'La sesión del formulario expiró. Recarga la página e inténtalo de nuevo.');
     }
 }
 
@@ -124,7 +125,7 @@ function sist_requerir_csrf_enlace(): void
     $token = $_POST['csrf_token'] ?? $_GET['csrf_token'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
 
     if (!sist_csrf_validar(is_string($token) ? $token : '')) {
-        sist_denegar(419, 'El enlace expiró o no es válido. Recarga la página e inténtalo de nuevo.');
+        sist_denegar(403, 'El enlace expiró o no es válido. Recarga la página e inténtalo de nuevo.');
     }
 }
 

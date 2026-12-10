@@ -759,7 +759,7 @@ Ingeniería en Administración
 <?php } ?>
 
 <?php
-if($personal)
+if($personal && in_array("DOCENTE", $roles_usuario))
 {
 ?>
 
@@ -789,7 +789,8 @@ if($personal)
 
     </label>
 
-    <label>
+    <?php if(in_array("TUTOR", $roles_usuario)){ /* cuenta antigua docente + tutor */ ?>
+    <label title="Ahora el tutor tiene su propia cuenta. Si quita esta casilla, registre una cuenta de TUTOR y reasigne sus tutorados.">
 
         <input
             type="checkbox"
@@ -805,9 +806,13 @@ if($personal)
             ?>
         >
 
-        TUTOR
+        TUTOR (cuenta antigua)
 
     </label>
+    <a href="separar_tutor.php?id=<?= (int) $id_usuario ?>" style="display:inline-block;margin:6px 0 10px;padding:8px 14px;border-radius:8px;background:#0d4ea6;color:#fff;text-decoration:none;font-weight:600">
+        Separar en cuenta de tutor independiente
+    </a>
+    <?php } ?>
 
     <label>
 

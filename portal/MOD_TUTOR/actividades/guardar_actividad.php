@@ -327,6 +327,41 @@ if(
     )
 ){
 
+    /*=========================================
+    AVISAR A LOS TUTORADOS DEL GRUPO
+    (campanita + correo). Si el aviso falla,
+    la actividad ya quedó publicada.
+    =========================================*/
+
+    try {
+        if (sist_asesorias_listo($conn)) {
+            $grupoAviso  = trim((string) $_POST['grupo']);
+            $tituloAviso = trim((string) $_POST['titulo']);
+
+            $alumnos = sist_db_filas(
+                $conn,
+                "SELECT id_usuario FROM tutorados WHERE id_tutor = ? AND grupo = ? AND activo = 1",
+                'is',
+                [(int) $id_usuario, $grupoAviso]
+            );
+
+            $avisados = sist_notificar(
+                $conn,
+                array_map(fn($a) => (int) $a['id_usuario'], $alumnos),
+                'PAT_ACTIVIDAD',
+                'Tu tutor publicó una actividad',
+                'Nueva actividad del PAT: "' . $tituloAviso . '". Revisa las instrucciones y entrega tu evidencia.',
+                'MOD_TUTORADO/actividades/index.php'
+            );
+
+            if ($avisados > 0) {
+                sist_correos_procesar($conn);   /* después de responder: no hace esperar al tutor */
+            }
+        }
+    } catch (Throwable $e) {
+        sist_log('PAT aviso a tutorados: ' . $e->getMessage());
+    }
+
     echo "OK";
 
 }

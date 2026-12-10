@@ -118,7 +118,7 @@ function sist_destino_por_rol(array $roles): ?string
         'PSICOLOGO'    => 'MOD_PSICOLOGOS/inicio.php',
         'TUTORADO'     => 'MOD_TUTORADO/Inicio_tutorado.php',
         'DOCENTE'      => 'MOD_DOCENTE/iniciodocente.php',
-        'TUTOR'        => 'MOD_DOCENTE/iniciodocente.php',
+        'TUTOR'        => 'MOD_TUTOR/inicio.php',
         'COORDINADOR'  => 'MOD_DOCENTE/iniciodocente.php',
     ];
 

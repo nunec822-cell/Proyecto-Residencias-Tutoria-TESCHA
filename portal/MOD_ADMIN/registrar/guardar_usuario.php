@@ -36,6 +36,7 @@ $activo       = intval($_POST['activo']);
    persona: cada tipo de usuario tiene su propio campo (el psicólogo usa su correo institucional) */
 $campos_correo = [
     'DOCENTE'      => 'correo_docente',
+    'TUTOR'        => 'correo_tutor',
     'JEFE_CARRERA' => 'correo_jefe',
     'DIRECTIVO'    => 'correo_directivo',
     'PSICOLOGO'    => 'correo_institucional',
@@ -217,11 +218,8 @@ try
             foreach($_POST['roles'] as $rol)
             {
 
-                if($rol == "TUTOR")
-                {
-                    $id_tipo = 6;
-                }
-                elseif($rol == "COORDINADOR")
+                /* TUTOR ya no es función adicional del docente: es una cuenta aparte */
+                if($rol == "COORDINADOR")
                 {
                     $id_tipo = 4;
                 }
@@ -266,6 +264,86 @@ try
         VALUES
         (
             ?,?,?,?,?,?,?
+        )
+        ");
+
+        $stmt->bind_param(
+            "isssssi",
+            $id_usuario,
+            $no_empleado,
+            $nombre,
+            $apellido_p,
+            $apellido_m,
+            $carrera,
+            $activo
+        );
+
+        $stmt->execute();
+
+    }
+
+    /*=========================================
+    TUTOR (cuenta propia, separada de la de docente)
+    =========================================*/
+
+    elseif($tipo_usuario == "TUTOR")
+    {
+
+        $no_empleado = trim($_POST['tut_no_empleado'] ?? '');
+        $nombre      = trim($_POST['tut_nombre'] ?? '');
+        $apellido_p  = trim($_POST['tut_apellido_p'] ?? '');
+        $apellido_m  = trim($_POST['tut_apellido_m'] ?? '');
+        $carrera     = trim($_POST['tut_carrera'] ?? '');
+
+        if($no_empleado === '' || $nombre === '' || $apellido_p === '' || $carrera === '')
+        {
+            throw new RuntimeException('Faltan datos obligatorios del tutor.');
+        }
+
+        /* Requiere la migración 006 (personal_academico.tipo_cuenta) para que el
+           mismo número de empleado pueda tener cuenta de docente y de tutor */
+        if(!sist_cuentas_tutor_listas($conn))
+        {
+            throw new RuntimeException('Falta aplicar la migración 006 (cuentas de tutor).');
+        }
+
+        $id_tipo = 6;
+
+        $stmt = $conn->prepare("
+        INSERT INTO usuario_tipo
+        (
+            id_usuario,
+            id_tipo
+        )
+        VALUES
+        (
+            ?,?
+        )
+        ");
+
+        $stmt->bind_param(
+            "ii",
+            $id_usuario,
+            $id_tipo
+        );
+
+        $stmt->execute();
+
+        $stmt = $conn->prepare("
+        INSERT INTO personal_academico
+        (
+            id_usuario,
+            no_empleado,
+            nombre,
+            apellido_p,
+            apellido_m,
+            carrera,
+            tipo_cuenta,
+            activo
+        )
+        VALUES
+        (
+            ?,?,?,?,?,?,'TUTOR',?
         )
         ");
 
@@ -572,7 +650,10 @@ if($tipo_usuario == "DOCENTE")
     {
         foreach($_POST['roles'] as $rol)
         {
-            $roles_csv[] = $rol;
+            if($rol === "COORDINADOR")
+            {
+                $roles_csv[] = $rol;
+            }
         }
     }
 
@@ -580,6 +661,15 @@ if($tipo_usuario == "DOCENTE")
     $nombre . " " .
     $apellido_p . " " .
     $apellido_m;
+}
+elseif($tipo_usuario == "TUTOR")
+{
+    $roles_csv[] = "TUTOR";
+
+    $nombre_completo =
+    $_POST['tut_nombre']." ".
+    $_POST['tut_apellido_p']." ".
+    $_POST['tut_apellido_m'];
 }
 elseif($tipo_usuario == "JEFE_CARRERA")
 {

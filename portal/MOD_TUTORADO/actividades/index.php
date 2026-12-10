@@ -15,7 +15,7 @@ include(
 
 <link
 rel="stylesheet"
-href="actividades.css"
+href="actividades.css?v=<?= (int) @filemtime(__DIR__ . '/actividades.css') ?>"
 >
 
 <link
@@ -33,7 +33,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
 
         <h1>
 
-            Mis Actividades
+            PAT · Mis actividades
 
         </h1>
 
@@ -132,6 +132,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
 
         </h2>
 
+        <div id="mensajeActividades" aria-live="polite"></div>
+
         <div
             id="contenedor-actividades"
         >
@@ -149,7 +151,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
 </div>
 
 <script
-src="actividades.js"
+src="actividades.js?v=<?= (int) @filemtime(__DIR__ . '/actividades.js') ?>"
 ></script>
 
 <?php

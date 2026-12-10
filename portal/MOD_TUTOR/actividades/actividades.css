@@ -883,3 +883,95 @@ RESPONSIVE
     }
 
 }
+/*=====================================
+    MENSAJES EN LA PÁGINA (sin ventanas flotantes)
+=====================================*/
+
+#mensajePat .sist-aviso,
+#mensajeLista .sist-aviso{
+    margin-bottom:18px;
+}
+
+.formulario .campo-error,
+.formulario input.campo-error,
+.formulario textarea.campo-error,
+.formulario select.campo-error{
+    border-color:#dc2626 !important;
+    box-shadow:0 0 0 3px rgba(220,38,38,.15);
+}
+
+/* Selector de grupo en "Actividades publicadas" */
+.filtro-lista{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px 12px;
+    margin:0 0 18px;
+}
+
+.filtro-lista label{
+    font-weight:600;
+    color:#334155;
+}
+
+.filtro-lista select{
+    min-width:220px;
+    padding:10px 12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+    background:#fff;
+}
+
+/*=====================================
+    DESACTIVAR / ACTIVAR (las actividades nunca se borran)
+=====================================*/
+
+.btn-estado{
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.btn-desactivar{
+    background:#ffffff;
+    color:#7c2d12;
+}
+
+.btn-desactivar:hover{
+    background:#7c2d12;
+    color:#fff;
+}
+
+.btn-activar{
+    background:#16a34a;
+    color:#fff;
+}
+
+.btn-activar:hover{
+    background:#15803d;
+}
+
+.btn-estado:disabled{
+    opacity:.7;
+    cursor:wait;
+}
+
+/* Tarjeta desactivada: atenuada para distinguirla */
+.card-desactivada{
+    opacity:.72;
+    filter:grayscale(.6);
+}
+
+.card-desactivada:hover{
+    opacity:.9;
+}
+
+.estado-actividad.estado-desactivada{
+    background:#f1f5f9;
+    color:#475569;
+}

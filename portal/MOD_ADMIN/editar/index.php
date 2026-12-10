@@ -120,6 +120,28 @@ $resultado = $stmt->get_result();
 
         <h1>EDITAR USUARIOS</h1>
 
+<?php
+/* Cuentas antiguas docente + tutor que conviene separar */
+$__combinadas = [];
+try {
+    $__combinadas = sist_db_filas($conn,
+        "SELECT u.id_usuario, " . sist_sql_nombre('pa') . " AS nombre
+         FROM usuarios u JOIN personal_academico pa ON pa.id_usuario = u.id_usuario
+         JOIN usuario_tipo ut ON ut.id_usuario = u.id_usuario JOIN tipos t ON t.id_tipo = ut.id_tipo
+         GROUP BY u.id_usuario HAVING SUM(t.nombre = 'DOCENTE') > 0 AND SUM(t.nombre = 'TUTOR') > 0
+         ORDER BY nombre");
+} catch (Throwable $e) {
+}
+if ($__combinadas): ?>
+        <div style="background:#fff7e0;border-left:5px solid #f59e0b;border-radius:10px;padding:12px 16px;margin:12px 0;color:#7a4b00;text-align:left">
+            <b><?= count($__combinadas) ?> cuenta(s) antiguas son docente y tutor a la vez.</b>
+            Ahora el tutor tiene su propia cuenta; sepáralas con un clic:
+            <?php foreach ($__combinadas as $__c): ?>
+                <a href="separar_tutor.php?id=<?= (int) $__c['id_usuario'] ?>" style="display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #f59e0b;color:#7a4b00;text-decoration:none"><?= e($__c['nombre']) ?></a>
+            <?php endforeach; ?>
+        </div>
+<?php endif; ?>
+
         <p>
             Busque un usuario para visualizar
             o modificar su información.

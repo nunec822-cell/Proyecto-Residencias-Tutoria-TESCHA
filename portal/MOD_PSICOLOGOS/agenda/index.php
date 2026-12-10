@@ -1110,108 +1110,11 @@ if (isset($_GET["error"])) {
 ?>
 
 
-<?php if (!empty($mensaje)): ?>
-
-<!--=========================================================
-    MODAL DE MENSAJE
-=========================================================-->
-
-<div
-    class="modal-mensaje-overlay"
-    id="modalMensaje"
->
-
-
-    <div
-        class="modal-mensaje <?php echo $tipo_mensaje; ?>"
-        id="modalMensajeContenido"
-    >
-
-
-        <!--=================================================
-            ICONO
-        ==================================================-->
-
-        <div class="modal-icono">
-
-
-            <?php if ($tipo_mensaje === "exito"): ?>
-
-                ✓
-
-            <?php else: ?>
-
-                !
-
-            <?php endif; ?>
-
-
-        </div>
-
-
-        <!--=================================================
-            TEXTO
-        ==================================================-->
-
-        <div class="modal-texto">
-
-
-            <h3>
-
-                <?php
-
-                echo (
-                    $tipo_mensaje === "exito"
-                    ? "¡Listo!"
-                    : "Atención"
-                );
-
-                ?>
-
-            </h3>
-
-
-            <p>
-
-                <?php
-                echo htmlspecialchars(
-                    $mensaje
-                );
-                ?>
-
-            </p>
-
-
-        </div>
-
-
-        <!--=================================================
-            CERRAR
-        ==================================================-->
-
-        <button
-            type="button"
-            class="modal-cerrar"
-            onclick="cerrarModalMensaje()"
-        >
-
-            ×
-
-        </button>
-
-
-        <!--=================================================
-            BARRA DE TIEMPO
-        ==================================================-->
-
-        <div class="modal-progreso"></div>
-
-
-    </div>
-
-
-</div>
-
+<?php if (!empty($mensaje)): /* mensaje dentro de la página (portal/js_pit/avisos.js) */ ?>
+<script>
+    sistAviso(<?= json_encode($mensaje, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>, <?= json_encode($tipo_mensaje === 'exito' ? 'ok' : 'error') ?>);
+    try { var u = new URL(location.href); u.searchParams.delete('success'); u.searchParams.delete('error'); history.replaceState({}, document.title, u.pathname + u.search); } catch (e) {}
+</script>
 <?php endif; ?>
 
 

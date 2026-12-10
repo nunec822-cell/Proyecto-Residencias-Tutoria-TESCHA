@@ -154,7 +154,7 @@ class="sidebar-tutorado">
 
                     <i class="fas fa-clipboard-list"></i>
 
-                    <span>Actividades</span>
+                    <span>PAT · Mis actividades</span>
 
                 </a>
 
