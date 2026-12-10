@@ -984,7 +984,7 @@ include_once(
     JAVASCRIPT INICIO
 ==========================================================-->
 
-<script src="directivos.js"></script>
+<script src="js/inicio.js?v=<?= (int) @filemtime(__DIR__ . "/js/inicio.js") ?>"></script>
 
 
 </body>

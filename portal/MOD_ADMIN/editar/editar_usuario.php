@@ -5,7 +5,6 @@ require_once("../../sesion.php");
 
 requerir_rol('ADMIN');
 include("../../base_pit/conect_pit.php");
-include("../../includes_pit/sidebar_admin.php");
 
 if(!isset($_GET['id']))
 {
@@ -174,6 +173,7 @@ WHERE ut.id_tipo = 6
 ORDER BY pa.nombre
 ");
 ?>
+<?php include("../../includes_pit/sidebar_admin.php"); ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <link rel="stylesheet" href="css/estilo.css">

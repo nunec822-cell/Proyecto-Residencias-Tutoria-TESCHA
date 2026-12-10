@@ -197,13 +197,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    /*=====================================================
-        MENSAJE EN CONSOLA
-    =====================================================*/
-
-    console.log(
-        "Inicio Directivos PIT V4.0 cargado correctamente."
-    );
-
 });

@@ -77,7 +77,7 @@ $datos = mysqli_fetch_assoc($resultado);
 <!-- 🔥 SECCIÓN 1 -->
 <div class="seccion">
 
-    <img src="./assets/<?php echo $datos['imagen_seccion1']; ?>">
+    <img src="./assets/<?php echo $datos['imagen_seccion1']; ?>" loading="lazy" decoding="async">
 
     <div class="texto">
 
@@ -97,7 +97,7 @@ $datos = mysqli_fetch_assoc($resultado);
 <!-- 🔥 SECCIÓN 2 -->
 <div class="seccion reverse">
 
-    <img src="./assets/<?php echo $datos['imagen_seccion2']; ?>">
+    <img src="./assets/<?php echo $datos['imagen_seccion2']; ?>" loading="lazy" decoding="async">
 
     <div class="texto">
 
@@ -158,6 +158,7 @@ $datos = mysqli_fetch_assoc($resultado);
                     <img
                         src="assets/avisos/<?php echo $aviso['imagen']; ?>"
                         alt="<?php echo $aviso['titulo']; ?>"
+                        loading="lazy" decoding="async"
                     >
 
                 </div>
@@ -289,7 +290,7 @@ while($img = mysqli_fetch_assoc($resGaleria)){
 
     echo '
     <div class="card-galeria">
-        <img src="assets/'.$img['imagen'].'">
+        <img src="assets/'.$img['imagen'].'" loading="lazy" decoding="async">
     </div>
     ';
 

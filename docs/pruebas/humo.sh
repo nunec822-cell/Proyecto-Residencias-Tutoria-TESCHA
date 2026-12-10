@@ -11,7 +11,7 @@ login(){ rm -f /tmp/cj_$1; curl -s -o /dev/null -m 10 -c /tmp/cj_$1 -b /tmp/cj_$
 echo "== 1. Páginas públicas del portal cargan =="
 ok "login.php carga" 200 $(code $B/login.php)
 echo "== 2. Endpoints que ANTES estaban abiertos, sin sesión =="
-for u in MOD_ADMIN/registrar/descargar_credenciales.php MOD_ADMIN/buscar/ajax/tutorados.php MOD_ADMIN/asignar_grupos/obtener_grupos.php "MOD_ADMIN/buscar/ajax/consultas.php?tipo=x" MOD_ADMIN/registrar/obtener_tutores.php MOD_ADMIN/nuevo_aviso.php; do
+for u in MOD_ADMIN/registrar/descargar_credenciales.php MOD_ADMIN/buscar/ajax/tutorados.php MOD_ADMIN/asignar_grupos/obtener_grupos.php "MOD_ADMIN/buscar/ajax/docentes.php?modo=general" MOD_ADMIN/registrar/obtener_tutores.php MOD_ADMIN/nuevo_aviso.php; do
   ok "navegación → redirige al login: $u" "$(echo $B/login.php)" "$(echo $B/../portal/login.php | sed 's#/sist/portal/../portal#/sist/portal#')"  >/dev/null
   l=$(loc "$B/$u"); ok "sin sesión → /sist/portal/login.php: $u" "/sist/portal/login.php" "$l"
   ok "fetch/AJAX sin sesión → 401: $u" 401 $(code -H 'Sec-Fetch-Dest: empty' "$B/$u")
